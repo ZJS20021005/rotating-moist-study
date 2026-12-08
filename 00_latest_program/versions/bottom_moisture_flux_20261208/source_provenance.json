@@ -109,5 +109,6 @@
     "fluid_solver/mgrd_qvapc.f90",
     "fluid_solver/online_budget_lmse.f90",
     "fluid_solver/solqvap.f90"
-  ]
+  ],
+  "moisture_configuration": "optional &moisture_boundary namelist at end of bou.in"
 }

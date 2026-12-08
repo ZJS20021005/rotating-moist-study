@@ -32,7 +32,7 @@
         integer   :: istr3, lmax
         real      :: Ra,Prs,invRo,alpha,gamma,Sm,alphaqs,betaqs,tau_cond
         real      :: A_stopmod,k_stopmod,A_sbotmod,k_sbotmod,dsaltop,dsalbot,qvaptop,qvapbot
-        ! Optional moisture_bc.in; positive qfluxbot injects vapor upward.
+        ! Optional bou.in namelist; positive qfluxbot injects vapor upward.
         integer :: qvap_bottom_bc = 0
         real :: qfluxbot = 0.d0
         integer   :: idtv

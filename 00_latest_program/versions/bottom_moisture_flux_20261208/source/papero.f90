@@ -16,7 +16,9 @@
       real :: ts,te
       real :: tframe_me_dummy
       real :: movie_values(8), diagnostic_values(3)
-      logical :: moisture_file_exists
+      logical :: moisture_block_found
+      integer :: moisture_scan_i, moisture_char
+      character(len=256) :: moisture_scan_line
       namelist /moisture_boundary/ qvap_bottom_bc, qfluxbot
       integer :: omp_get_num_threads
 
@@ -108,19 +110,36 @@
        endif
 301     format(a4)
       close(15)
-      ! All ranks read the same optional file; old bou.in remains valid.
+      ! Optional namelist in bou.in; scan independently of legacy sections.
       qvap_bottom_bc = 0
       qfluxbot = huge(1.d0)
-      inquire(file='moisture_bc.in',exist=moisture_file_exists)
-      if(moisture_file_exists) then
-        open(unit=15,file='moisture_bc.in',status='old',iostat=read_ios)
-        if(read_ios.eq.0) read(15,nml=moisture_boundary,iostat=read_ios)
-        if(read_ios.ne.0) then
-          if(myid.eq.0) write(*,*) 'Invalid moisture_boundary namelist in moisture_bc.in'
-          call MPI_ABORT(MPI_COMM_WORLD,83,ierr)
+      moisture_block_found = .false.
+      open(unit=15,file='bou.in',status='old')
+      do
+        read(15,'(A)',iostat=read_ios) input_line
+        if(read_ios.lt.0) exit
+        if(read_ios.gt.0) call MPI_ABORT(MPI_COMM_WORLD,83,ierr)
+        moisture_scan_line=adjustl(input_line)
+        do moisture_scan_i=1,len_trim(moisture_scan_line)
+          moisture_char=iachar(moisture_scan_line(moisture_scan_i:moisture_scan_i))
+          if(moisture_char.ge.65 .and. moisture_char.le.90) &
+            moisture_scan_line(moisture_scan_i:moisture_scan_i)=achar(moisture_char+32)
+        enddo
+        if(index(moisture_scan_line,'&moisture_boundary').eq.1) then
+          if(moisture_block_found) then
+            if(myid.eq.0) write(*,*) 'Duplicate moisture_boundary block in bou.in'
+            call MPI_ABORT(MPI_COMM_WORLD,83,ierr)
+          endif
+          backspace(15)
+          read(15,nml=moisture_boundary,iostat=read_ios)
+          if(read_ios.ne.0) then
+            if(myid.eq.0) write(*,*) 'Invalid moisture_boundary namelist in bou.in'
+            call MPI_ABORT(MPI_COMM_WORLD,83,ierr)
+          endif
+          moisture_block_found=.true.
         endif
-        close(15)
-      endif
+      enddo
+      close(15)
       if(qvap_bottom_bc.ne.0 .and. qvap_bottom_bc.ne.1) then
         if(myid.eq.0) write(*,*) 'qvap_bottom_bc must be 0 (value) or 1 (upward flux)'
         call MPI_ABORT(MPI_COMM_WORLD,84,ierr)

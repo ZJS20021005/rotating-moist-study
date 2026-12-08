@@ -1,0 +1,106 @@
+{
+  "cases": 16,
+  "all_pass": true,
+  "actual_param_compiled": true,
+  "actual_papero_compiled": true,
+  "method": "Actual source declarations and optional parser block extracted verbatim; MPI_ABORT is test stub; all other input parsing and DNS stepping excluded.",
+  "papero_sha256": "1f7fc6c732542b0ca69d2857f7d8966024b7ccb525fbf3fd4b0b7bd3dea15d3a",
+  "fixtures": [
+    {
+      "name": "legacy_no_block",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "positive",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "zero",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "negative",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "explicit_legacy",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "mode0_ignores_flux",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "uppercase",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "mixed_case",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "multiline",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "trailing_comments",
+      "expected_accept": true,
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "name": "missing_flux",
+      "expected_accept": false,
+      "passed": true,
+      "returncode": 99
+    },
+    {
+      "name": "invalid_mode",
+      "expected_accept": false,
+      "passed": true,
+      "returncode": 99
+    },
+    {
+      "name": "bad_value",
+      "expected_accept": false,
+      "passed": true,
+      "returncode": 99
+    },
+    {
+      "name": "unterminated",
+      "expected_accept": false,
+      "passed": true,
+      "returncode": 99
+    },
+    {
+      "name": "duplicate",
+      "expected_accept": false,
+      "passed": true,
+      "returncode": 99
+    },
+    {
+      "name": "unknown_variable",
+      "expected_accept": false,
+      "passed": true,
+      "returncode": 99
+    }
+  ]
+}
