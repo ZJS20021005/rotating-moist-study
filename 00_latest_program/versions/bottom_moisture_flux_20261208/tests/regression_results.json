@@ -1,0 +1,36 @@
+{
+  "compiler": "GNU Fortran on c01n0012",
+  "flags": "-fdefault-real-8 -fdefault-double-8 -ffree-line-length-none -fcheck=all -Wall",
+  "physical_routines": [
+    "invtrqvap.f90",
+    "solqvap.f90"
+  ],
+  "cases": 12,
+  "meshes": [
+    "uniform",
+    "exponentially stretched"
+  ],
+  "diffusivity": [
+    "constant",
+    "linearly varying"
+  ],
+  "bottom_fluxes": [
+    -0.02,
+    0,
+    0.02
+  ],
+  "max_step_vs_dense_CN_error": 2.8880435369582624e-17,
+  "max_column_moisture_balance_error": 5.204170427930421e-18,
+  "max_constant_flux_equilibrium_error": 4.336808689942018e-19,
+  "pass": true,
+  "production_objects_compiled": [
+    "param.f90",
+    "papero.f90"
+  ],
+  "production_linked": false,
+  "test_stubs": "single-column MPI transposes; unused horizontal solves; Thomas factorization replacing external tridiagonal library",
+  "sha256": {
+    "invtrqvap.f90": "83af7c6d3a88da83b936815631c6f2b39516ef9994177cc5e22ca3635c217fae",
+    "solqvap.f90": "aeeaac8214c9d3d67700a7a46573d77da26824467dc6bf46cce433d44dd55ae2"
+  }
+}

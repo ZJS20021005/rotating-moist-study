@@ -164,3 +164,7 @@ UBCTOP = 0  # 上壁 free-slip
   rotating_case_inventory.xlsx
   rotating_case_inventory_latest.json
 ```
+
+## Optional bottom moisture flux version
+
+The standalone variant is in `00_latest_program/versions/bottom_moisture_flux_20261208/`. It is opt-in and requires the user to explicitly select the fixed-flux version. Ordinary case preparation and continuations use their established solver and boundary conditions. See that directory for source, boundary configuration, sign convention and regression checks.
